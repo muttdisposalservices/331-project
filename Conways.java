@@ -13,8 +13,10 @@ public class Conways {
 
         for (int i = 0; i < sideLength; i++) {
             for (int j = 0; j < sideLength; j++) {
-                int[][] neighborhood = grid.getNeighborhood(i, j);
+                int[][] neighborhood = grid.getNeighborhood(i, j, 1);
                 int[] flattenedNeighborhood = grid.flattenGrid(neighborhood);
+                Grid test = new Grid(neighborhood);
+                // System.out.println(test.toString());
                 tempState[i][j] = getNextState(flattenedNeighborhood);
             }
         }

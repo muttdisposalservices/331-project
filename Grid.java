@@ -35,16 +35,21 @@ public class Grid {
         this.cells[row][col] = value;
     }
 
-    public int[][] getNeighborhood(int row, int col) {
-        int[][] neighborhood = new int[this.sideLength][this.sideLength];
-        
-        for (int i = 0; i < this.sideLength; i++) {
-            for (int j = 0; j < this.sideLength; j++) {
-                int wrappedRow = Math.floorMod(row  + i, this.sideLength);
+    public int[][] getNeighborhood(int row, int col, int delta) {
+        int neighborhoodDimension = 2 * delta + 1;
+        int[][] neighborhood = new int[neighborhoodDimension][neighborhoodDimension];
+    
+        int rowCount = 0;
+        for (int i = -delta; i <= delta; i++) {
+            int colCount = 0;
+            for (int j = -delta; j <= delta; j++) {
+                int wrappedRow = Math.floorMod(row + i, this.sideLength);
                 int wrappedCol = Math.floorMod(col + j, this.sideLength);
 
-                neighborhood[i][j] = this.cells[wrappedRow][wrappedCol];
+                neighborhood[rowCount][colCount] = this.cells[wrappedRow][wrappedCol];
+                colCount++;
             }
+            rowCount++;
         }
         return neighborhood;
     }
