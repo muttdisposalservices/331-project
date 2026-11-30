@@ -8,6 +8,17 @@ public class Grid {
         cells = new int[sideLength][sideLength];
     }
 
+    public Grid(int[][] gridArray) {
+        this.sideLength = gridArray[0].length;
+        cells = new int[this.sideLength][this.sideLength];
+
+        for (int i = 0; i < this.sideLength; i++) {
+            for (int j = 0; j < this.sideLength; j++) {
+                cells[i][j] = gridArray[i][j];
+            }
+        }
+    }
+
     public int getSideLength() {
         return this.sideLength;
     }
@@ -29,7 +40,7 @@ public class Grid {
         
         for (int i = 0; i < this.sideLength; i++) {
             for (int j = 0; j < this.sideLength; j++) {
-                int wrappedRow = Math.floorMod(row + i, this.sideLength);
+                int wrappedRow = Math.floorMod(row  + i, this.sideLength);
                 int wrappedCol = Math.floorMod(col + j, this.sideLength);
 
                 neighborhood[i][j] = this.cells[wrappedRow][wrappedCol];

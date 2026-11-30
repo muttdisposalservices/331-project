@@ -4,32 +4,25 @@ public class Conways {
     
     public Conways(Grid grid) {
         this.grid = grid;
-        this.sideLength = grid.getGridRow(0).length;
+        this.sideLength = grid.getSideLength();
     }
 
     public Grid runSimulation() {
         int[][] currentStates = grid.getCurrentGrid();
+        int[][] tempState = new int[sideLength][sideLength];
 
         for (int i = 0; i < sideLength; i++) {
             for (int j = 0; j < sideLength; j++) {
                 int[][] neighborhood = grid.getNeighborhood(i, j);
                 int[] flattenedNeighborhood = grid.flattenGrid(neighborhood);
-
-                for (int k = 0; k < flattenedNeighborhood.length; k++) {
-                    if (k % 3 == 0) {
-                        System.out.print("[ ");
-                    }
-                    System.out.print(" " + flattenedNeighborhood[k] + " ");
-                    if (k % 3 == 2) {
-                        System.out.println("]");
-                    }
-                    if (k % 9 == 8) {
-                        System.out.println();
-                    }
-                }
+                tempState[i][j] = getNextState(flattenedNeighborhood);
             }
         }
-        return grid;
+
+        Grid newGrid = new Grid(tempState);
+
+        this.grid = newGrid;
+        return newGrid;
     }
 
     @Override
@@ -46,5 +39,22 @@ public class Conways {
         }
 
         return returnString;
+    }
+
+    private int getNextState(int[] neighborhood) {
+        int liveNeighborCount = 0;
+        for (int i = 0; i < neighborhood.length; i++) {
+            if (i != 4 && neighborhood[i] == 1) liveNeighborCount++;
+        }
+
+        int checkCell = neighborhood[4];
+        if (checkCell == 1) {
+            if (liveNeighborCount == 3 || liveNeighborCount == 2) return 1;
+            else return 0;
+        } else {
+            if (liveNeighborCount == 3) return 1;
+        }
+
+        return checkCell;
     }
 }
