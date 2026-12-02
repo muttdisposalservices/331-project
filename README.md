@@ -1,22 +1,36 @@
-hello hello yes yes
+# Requirements
+- Java, Python
 
-first make sure java is installed idk what version yet
+# Usage
+Setup:
 
-then navigate to the project's directory, so if its "C:/Users/USER/Documents/331-project" then cd to that directory
+javac *.java     
 
-in terminal:
+- Compile all .java files to be executed
 
-javac *.java
+java Main sideLength seed timeHorizon simulationType     
 
+- Run the coordinator with these params. seed = 0 starts with a little temple and != 0 gives Gosper's Glider Gun. Conways is the only current simulationType
 
+Collecting Output:
 
-This compiles every .java file to be executed
+- Currently, Main and Conways don't write to log.txt, but render_life.py uses that for the nice output.
 
-java Main [sideLength] [seed] [timeHorizon]
+- As such, copy and paste the terminal output into log.txt, then run the following:
 
-This executes Conway's Game of Life with grid size sideLength and number of steeps timHorizon
+render_life.py logFile flags   
+- logFile is log.txt, outFile will be where the pretty results go
 
-seed currently doesn't do anything because i'm manually seeding a starting grid but ill add it soon
+Flags:
 
+- --animate      
+Play in the terminal
 
-seed might get set to a dictionary of useful seeds, e.g. starting with a glider gun or other starting conditions guaranteed to run indefinitely
+- --delay        
+Time between each animation step, must come after animate (ex. 0.1)
+
+- --full
+Keep all empty rows in the pretty output, used for showing the full grid
+
+- --out outFile.txt
+Send pretty output to specified file.
