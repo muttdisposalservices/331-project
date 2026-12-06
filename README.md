@@ -18,7 +18,7 @@ Collecting Output:
 
 - As such, copy and paste the terminal output into log.txt, then run the following:
 
-render_life.py logFile flags   
+python render_life.py logFile flags   
 - logFile is log.txt, outFile will be where the pretty results go
 
 Flags:

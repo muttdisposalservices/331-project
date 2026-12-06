@@ -60,12 +60,9 @@ public class Main {
             grid = new Grid(startingGospersGunGgrid);
         }
 
-        System.out.println("Starting grid:");
-        System.out.println(grid.toString());
-
-
         if (simulationType.equals("Conways")) {
             Conways sim = new Conways(grid);
+            System.out.println("Starting grid:");
             Grid simStep = sim.runSimulation();
             for (int step = 1; step < timeHorizon; step++) {
                 simStep = sim.runSimulation();
