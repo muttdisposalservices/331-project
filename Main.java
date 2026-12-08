@@ -6,10 +6,17 @@ public class Main {
         long seed = Long.parseLong(args[1]);
         int timeHorizon = Integer.parseInt(args[2]);
         String simulationType = args[3];
+        // Optional 5th argument: number of states for Cyclic (default is 5)
+        int numStates = args.length > 4 ? Integer.parseInt(args[4]) : 5;
         Grid grid;
-        
-        
-        if (seed == 0) {
+
+        if (simulationType.equals("LangtonsAnt")) {
+            // Blank (all white) grid; the ant starts in the center
+            grid = new Grid(sideLength);
+        } else if (simulationType.equals("Cyclic")) {
+            // Random starting states generated from the seed
+            grid = Cyclic.randomGrid(sideLength, numStates, seed);
+        } else if (seed == 0) {
             grid = new Grid(sideLength);
             grid = zeroGrid(grid);
             grid.setCell((int) Math.ceil(sideLength/2) - 1, (int) Math.ceil(sideLength/2) - 1, 1);
@@ -60,19 +67,20 @@ public class Main {
             grid = new Grid(startingGospersGunGgrid);
         }
 
-        System.out.println("Starting grid:");
-        System.out.println(grid.toString());
-
-
         if (simulationType.equals("Conways")) {
             Conways sim = new Conways(grid);
-            Grid simStep = sim.runSimulation();
-            for (int step = 1; step < timeHorizon; step++) {
-                simStep = sim.runSimulation();
-                System.out.println(simStep.toString());
-            }
-            System.out.println("Final grid:");
-            System.out.println(simStep);
+            GridPrinter.animate(grid, 2, sim::runSimulation, null, timeHorizon, 100);
+        
+        } else if (simulationType.equals("LangtonsAnt")) {
+            LangtonsAnt sim = new LangtonsAnt(grid);
+            GridPrinter.animate(grid, 2, sim::runSimulation, sim, timeHorizon, 50);
+        
+        } else if (simulationType.equals("Cyclic")) {
+            Cyclic sim = new Cyclic(grid, numStates);
+            GridPrinter.animate(grid, numStates, sim::runSimulation, null, timeHorizon, 80);
+        } else {
+            System.out.println("Unknown simulation type: " + simulationType);
+            System.out.println("Use one of: Conways, LangtonsAnt, Cyclic");
         }
     }
 

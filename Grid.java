@@ -98,7 +98,7 @@ public class Grid {
             for (int j = 0; j < sideLength; j++) {
                 returnString += " " + String.valueOf(currentStates[i][j]) + " ";
             }
-            returnString += " ]\n";
+            returnString += "]\n";
         }
 
         return returnString;
